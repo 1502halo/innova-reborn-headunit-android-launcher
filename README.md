@@ -10,11 +10,15 @@ Diadaptasi dari [hafiz-ridha/headunit-fortuner](https://github.com/hafiz-ridha/h
 
 **Cara pasang:** lihat [tutorial singkat dari koneksi ADB](docs/TUTORIAL.md).
 
-## Screenshot (basis awal)
+## Screenshot
 
-Diambil dari basis awal (1280×720). Panel mobil kini sudah diganti menjadi **Toyota Innova Reborn putih** 8 sudut 360°.
+Tampilan Beranda (1280×720) dengan visual **Toyota Innova Reborn putih** 8 sudut 360° yang sudah diganti dari basis awal.
 
 ![Beranda](docs/screenshots/beranda-1280x720.png)
+
+| Innova Reborn 360° diputar ke samping | Diputar ke depan-samping |
+|---|---|
+| ![Mobil 360 samping](docs/screenshots/mobil-360-samping.png) | ![Mobil 360 depan](docs/screenshots/mobil-360-depan.png) |
 
 | Halaman Al-Qur'an | Doa naik kendaraan |
 |---|---|
