@@ -1,33 +1,34 @@
-# Daftar Tier 1 aman untuk headunit Android K2401 (NWD)
-# Semua hanya dinonaktifkan dengan `pm disable-user --user 0`, TIDAK di-uninstall.
-# Baris komentar (#) dan paket yang tidak terpasang di perangkat akan dilewati otomatis.
+# Daftar paket yang dinonaktifkan pada headunit Android K2401 (NWD)
+# Sesuai permintaan pemilik: semua hanya dinonaktifkan dengan `pm disable-user --user 0`, TIDAK di-uninstall.
 
-# --- Bloatware standar Android ---
-com.android.dreams.basic
+# --- Bloatware Android & pelaporan ---
 com.android.dreams.phototable
 com.android.printspooler
 com.android.bips
 com.android.printservice.recommendation
 com.android.bookmarkprovider
 com.android.providers.partnerbookmarks
-com.android.emergency
-com.android.traceur
 com.android.calllogbackup
-com.android.wallpaperbackup
-com.android.dynsystem
-com.android.bluetoothmidiservice
-com.android.hotspot2
-com.google.android.gmsintegration
 com.google.android.feedback
 com.google.android.printservice.recommendation
-
-# --- Alat tes pabrik / logging (aman jika ada di firmware) ---
-com.softwinner.dragonbox
-com.softwinner.agingtest
 com.sprd.logmanager
-com.sprd.autoslt
-com.sprd.validationtools
-com.sprd.cameracalibration
-com.spreadtrum.sgps
-com.sprd.omacp
 com.tw.bug.report
+
+# --- Google Search / Assistant (hemat RAM besar; tombol mic Google nonaktif) ---
+com.google.android.googlequicksearchbox
+
+# --- ZLink / TLink (Apple CarPlay / Android Auto vendor) ---
+# Skrip k2401_debloat.sh juga mendeteksi dinamis paket yang mengandung "zlink" atau "tlink".
+com.zjinnova.zlink
+com.zjinnova.zlink5
+com.tw.zlink
+com.tlink
+com.auto.tlink
+
+# --- OTA / FOTA vendor ---
+# Skrip k2401_debloat.sh juga mendeteksi dinamis paket yang mengandung "fota" atau "ota" (non-sistem inti).
+com.abupdate.fota_demo_iot
+
+# --- Chrome (diganti Chromux: com.app.chromux) ---
+# Skrip k2401_debloat.sh HANYA menonaktifkan com.android.chrome jika com.app.chromux sudah terpasang.
+# com.android.chrome

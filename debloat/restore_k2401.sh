@@ -1,40 +1,41 @@
 #!/system/bin/sh
-# Mengaktifkan kembali paket Tier 1 pada headunit K2401:
+# Mengaktifkan kembali paket yang dinonaktifkan oleh k2401_debloat.sh:
 #   adb -s <IP>:5555 shell < debloat/restore_k2401.sh
 
+LOG="/sdcard/debloat_k2401_disabled.log"
+
+enable_pkg() {
+  pkg="$1"
+  if pm list packages "$pkg" | grep -qx "package:$pkg"; then
+    echo "Enabling: $pkg"
+    pm enable "$pkg"
+  fi
+}
+
+if [ -f "$LOG" ]; then
+  echo "=== Mengembalikan paket dari $LOG ==="
+  for p in $(sort -u "$LOG"); do
+    enable_pkg "$p"
+  done
+fi
+
+echo "=== Memastikan paket daftar statis aktif kembali ==="
 PKGS="
-com.android.dreams.basic
 com.android.dreams.phototable
 com.android.printspooler
 com.android.bips
 com.android.printservice.recommendation
 com.android.bookmarkprovider
 com.android.providers.partnerbookmarks
-com.android.emergency
-com.android.traceur
 com.android.calllogbackup
-com.android.wallpaperbackup
-com.android.dynsystem
-com.android.bluetoothmidiservice
-com.android.hotspot2
-com.google.android.gmsintegration
 com.google.android.feedback
 com.google.android.printservice.recommendation
-com.softwinner.dragonbox
-com.softwinner.agingtest
 com.sprd.logmanager
-com.sprd.autoslt
-com.sprd.validationtools
-com.sprd.cameracalibration
-com.spreadtrum.sgps
-com.sprd.omacp
 com.tw.bug.report
+com.google.android.googlequicksearchbox
+com.android.chrome
 "
-
 for p in $PKGS; do
-  if pm list packages "$p" | grep -qx "package:$p"; then
-    echo "Enabling: $p"
-    pm enable "$p"
-  fi
+  enable_pkg "$p"
 done
-echo "Selesai mengembalikan paket Tier 1."
+echo "Selesai mengembalikan paket."
