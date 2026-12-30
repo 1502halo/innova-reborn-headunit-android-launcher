@@ -162,8 +162,8 @@ final class SettingsPage extends ScrollView {
         info("Innova Reborn Launcher " + version, "Launcher tambahan; launcher bawaan tidak diubah atau dihapus. "
                 + "Kecepatan dan trip berasal dari GPS, bukan dari kendaraan. Data BBM dan transmisi belum "
                 + "terhubung karena headunit tidak menyediakan API untuk aplikasi biasa.");
-        info("Visual 3D mobil", "Render studio 8 sudut (tiap 45°) Toyota Innova Reborn putih "
-                + "berdasarkan gambar referensi pemilik.");
+        info("Visual mobil", "6 sudut (depan, serong kanan/kiri, samping kanan/kiri, belakang) "
+                + "Toyota Innova Reborn putih berdasarkan gambar referensi pemilik.");
     }
 
     private void section(String title) {

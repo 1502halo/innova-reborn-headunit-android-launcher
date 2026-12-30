@@ -23,16 +23,16 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Mobil 360°: gambar render (assets/img/car360/car_NN.webp — saat ini 8 sudut tiap 45°,
+ * Mobil 360°: gambar render (assets/img/car360/car_NN.webp — saat ini 6 sudut tiap 60°,
  * atau bisa diganti 72 frame tiap 5° dari model GLB) yang berputar MENGIKUTI JARI:
  * permukaan mobil di bawah jari bergerak searah dan sejauh jari, berhenti tepat saat jari dilepas, lalu
- * setelah {@link #RETURN_AFTER_MS} tanpa sentuhan kembali pelan ke sudut depan-samping.
+ * setelah {@link #RETURN_AFTER_MS} tanpa sentuhan kembali pelan ke sudut depan-samping kanan.
  * Semua frame disiapkan di latar dalam ukuran tampilan, jadi tidak ada decode saat jari bergerak.
  * Menggambar ulang hanya saat disentuh/beranimasi.
  */
 final class Car360View extends View {
     private static final String DIR = "img/car360";
-    private static final float DEFAULT_ANGLE = 225f;
+    private static final float DEFAULT_ANGLE = 240f;
     private static final long RETURN_AFTER_MS = 8000;
     private static final float MAX_BYTES = 36f * 1024 * 1024;
 
