@@ -61,9 +61,11 @@ Diambil dari basis awal (1280×720). Panel mobil kini sudah diganti menjadi **To
 
 ## Build
 
-Butuh JDK 17 dan Android SDK (`build-tools/34.0.0` + `platforms/android-34`). Gradle tidak diperlukan.
+Butuh JDK 17 (disarankan) dan Android SDK (`build-tools/34.0.0` + `platforms/android-34`). Gradle tidak diperlukan.
 Script mencari JDK di `%LOCALAPPDATA%\Programs\jdk-17*` dan SDK di `%LOCALAPPDATA%\Android\Sdk`; bisa
 diganti lewat variabel `JAVA_HOME` dan `ANDROID_HOME`.
+
+> *Catatan Linux/JDK 21:* Jika `d8` di `build-tools/34.0.0` mengalami error NPE pada inner class, gunakan `d8` dari `build-tools/35.0.0`.
 
 Jalankan di Git Bash:
 
@@ -71,36 +73,35 @@ Jalankan di Git Bash:
 ./build.sh
 ```
 
-APK: `build/InnovaRebornLauncher-1.0.0.apk`. Build pertama membuat kunci tanda tangan di `keystore/`.
+APK: `build/InnovaRebornLauncher-1.0.0.apk` (±2,2 MB). Build pertama membuat kunci tanda tangan di `keystore/`.
 **Simpan folder itu**: update berikutnya harus ditandatangani dengan kunci yang sama.
 
-Pasang ke headunit lewat ADB (`DEVICE` default `192.168.18.136:5555`):
+Pasang ke headunit lewat ADB (ubah `DEVICE` ke IP headunit K2401 Anda):
 
 ```bash
-./build.sh install
+DEVICE=<IP_HEADUNIT>:5555 ./build.sh install
 ```
 
 Setelah memasang launcher apa pun, Android bisa menanyakan ulang launcher default saat tombol Home ditekan.
-Untuk tetap memakai Dofun sebagai default:
+Untuk kembali ke launcher bawaan, pilih launcher asli dari dialog Home atau lewat **Pengaturan › Buka launcher bawaan**.
+
+## Pengaturan izin & ADB (sekali, lewat ADB)
+
+Jalankan izin berikut agar doa perjalanan, panel navigasi, Google Maps PiP, dan lokasi otomatis berfungsi:
 
 ```bash
-adb -s 192.168.18.136:5555 shell cmd package set-home-activity com.dofun.variety/com.dofun.overseasvariety.Launcher
+adb -s <IP_HEADUNIT>:5555 shell appops set id.headunit.innovareborn SYSTEM_ALERT_WINDOW allow
+adb -s <IP_HEADUNIT>:5555 shell appops set id.headunit.innovareborn GET_USAGE_STATS allow
+adb -s <IP_HEADUNIT>:5555 shell pm grant id.headunit.innovareborn android.permission.WRITE_SECURE_SETTINGS
+adb -s <IP_HEADUNIT>:5555 shell cmd package set-home-activity id.headunit.innovareborn/.LauncherActivity
+adb -s <IP_HEADUNIT>:5555 shell cmd notification allow_listener id.headunit.innovareborn/id.headunit.innovareborn.NavNotificationListener
+adb -s <IP_HEADUNIT>:5555 shell appops set com.google.android.apps.maps PICTURE_IN_PICTURE allow
 ```
 
-## Pengaturan khusus headunit TW (sekali, lewat ADB)
-
-Layanan bawaan headunit (`com.tw.service`) mematikan paksa semua aplikasi saat kunci kontak OFF, kecuali yang
-tercantum di `/sdcard/.Tcfg/sleepKillPackage.cfg`. Dofun juga membuka launchernya sendiri saat headunit menyala.
-Agar doa naik kendaraan terpicu dan Innova Reborn Launcher yang tampil setelah menyala, jalankan:
+*(Khusus headunit platform TW yang memiliki `/sdcard/.Tcfg/sleepKillPackage.cfg`, tambahkan juga:)*
 
 ```bash
-adb -s 192.168.18.136:5555 shell "echo id.headunit.innovareborn > /sdcard/.Tcfg/sleepKillPackage.cfg"
-adb -s 192.168.18.136:5555 shell appops set id.headunit.innovareborn SYSTEM_ALERT_WINDOW allow
-adb -s 192.168.18.136:5555 shell appops set id.headunit.innovareborn GET_USAGE_STATS allow
-adb -s 192.168.18.136:5555 shell pm grant id.headunit.innovareborn android.permission.WRITE_SECURE_SETTINGS
-adb -s 192.168.18.136:5555 shell cmd package set-home-activity id.headunit.innovareborn/.LauncherActivity
-adb -s 192.168.18.136:5555 shell cmd notification allow_listener id.headunit.innovareborn/id.headunit.innovareborn.NavNotificationListener
-adb -s 192.168.18.136:5555 shell appops set com.google.android.apps.maps PICTURE_IN_PICTURE allow
+adb -s <IP_HEADUNIT>:5555 shell "echo id.headunit.innovareborn > /sdcard/.Tcfg/sleepKillPackage.cfg"
 ```
 
 - `sleepKillPackage.cfg`: launcher tidak dimatikan saat OFF (satu nama paket per baris).
@@ -179,7 +180,19 @@ Lalu buka `http://127.0.0.1:8768/?mode=sheet` di browser untuk pratinjau 8 sudut
 `http://127.0.0.1:8768/?mode=full&n=72&q=0.85&exp=0.85&paint=%23eeede9&wheel=%234b4f55&w=900&h=520&fill=0.9`
 untuk menulis ulang `assets/img/car360/`.
 
-## Debloat headunit
+## Debloat headunit K2401
 
-Catatan dan skrip debloat headunit (aplikasi yang dinonaktifkan, backup daftar paket, skrip pemulihan) ada di
-[debloat/README.md](debloat/README.md).
+Panduan lengkap aplikasi yang aman dinonaktifkan, opsional, dan wajib (tidak boleh dihapus) untuk **headunit Android K2401** ada di [debloat/README.md](debloat/README.md).
+
+Ringkasan skrip K2401 (semua menggunakan `pm disable-user --user 0`, **bukan** uninstall permanen):
+- `debloat/k2401_tier1.txt`: daftar paket yang dinonaktifkan (bloatware Android, `com.sprd.logmanager`, `com.tw.bug.report`, `com.google.android.googlequicksearchbox`, ZLink/TLink, OTA/FOTA vendor, dan opsi penggantian Chrome dengan Chromux).
+- `debloat/k2401_debloat.sh`: menonaktifkan daftar statis, mendeteksi dinamis ZLink/TLink & OTA/FOTA vendor (melewati paket inti Android/Google), mematikan `com.android.chrome` **hanya jika** Chromux (`com.app.chromux`) sudah terpasang, mencatat log ke `/sdcard/debloat_k2401_disabled.log`, dan menampilkan `pm list packages -3` untuk dicek manual.
+- `debloat/restore_k2401.sh`: mengaktifkan kembali seluruh paket dari log dan daftar statis.
+
+```bash
+# Jalankan debloat aman di headunit K2401
+adb -s <IP_HEADUNIT>:5555 shell < debloat/k2401_debloat.sh
+
+# Mengembalikan semua perubahan
+adb -s <IP_HEADUNIT>:5555 shell < debloat/restore_k2401.sh
+```
