@@ -12,7 +12,7 @@ Diadaptasi dari [hafiz-ridha/headunit-fortuner](https://github.com/hafiz-ridha/h
 
 ## Screenshot
 
-Tampilan Beranda (1280×720) dengan visual **Toyota Innova Reborn putih** 6 sudut 360° yang sudah diganti dari basis awal.
+Tampilan Beranda (1280×720) dengan visual **Toyota Innova Reborn putih** 8 sudut 360° yang sudah diganti dari basis awal.
 
 ![Beranda](docs/screenshots/beranda-1280x720.png)
 
@@ -31,7 +31,7 @@ Tampilan Beranda (1280×720) dengan visual **Toyota Innova Reborn putih** 6 sudu
 | Status bar | Jam & tanggal, Bluetooth, Wi-Fi, sinyal seluler, cuaca, tombol pengaturan | Jam sistem, status perangkat, [Open-Meteo](https://open-meteo.com) |
 | Lokasi otomatis | Saat tersambung internet, setelan Lokasi Android dinyalakan bila mati (butuh `pm grant … WRITE_SECURE_SETTINGS` lewat ADB). Cuaca memakai GPS, lalu lokasi jaringan, lalu perkiraan dari IP ([geojs.io](https://www.geojs.io)) | LocationManager, get.geojs.io |
 | Sidebar | Beranda, Aplikasi, Pengaturan | – |
-| Panel mobil | Innova Reborn putih 360° (berputar mengikuti jari, berhenti saat jari dilepas, kembali ke sudut awal depan-samping setelah 8 detik), kecepatan, status GPS, Trip GPS (tekan lama untuk reset) | 6 sudut (depan, serong kanan/kiri, samping kanan/kiri, belakang), GPS headunit |
+| Panel mobil | Innova Reborn putih 360° (berputar mengikuti jari, berhenti saat jari dilepas, kembali ke sudut awal depan-samping setelah 8 detik), kecepatan, status GPS, Trip GPS (tekan lama untuk reset) | 8 sudut (tiap 45°), GPS headunit |
 | Panel navigasi | Selama Google Maps/Waze memandu arah, gambar mobil berganti petunjuk belokan. Dengan ADB lokal, peta rute Google Maps yang asli (picture-in-picture) dipasang terkunci tepat di panel dengan tepi gradien sesuai tema (geser diabaikan, ketuk membuka Maps). Tombol di atas peta: minimize (kembali ke petunjuk arah, ada tombol peta untuk menampilkannya lagi) dan close (kembali ke gambar mobil; chip "Navigasi berjalan · Tampilkan" untuk membukanya lagi). Peta disembunyikan otomatis saat Beranda tertutup/kamera mundur dan ditutup setelah navigasi selesai | Notifikasi navigasi, Google Maps PiP |
 | Kartu utama | YouTube (aplikasi YouTube; bila belum terpasang, menawarkan Play Store), Navigasi (Maps/Waze/dll.), Al-Qur'an | Aplikasi terpasang |
 | Widget Al-Qur'an | Ayat Arab (RTL), transliterasi, terjemahan, ayat sebelum/berikut, putar/jeda, buka mushaf, pilihan tampilan | `assets/quran` (equran.id / Kemenag RI) |
@@ -137,7 +137,7 @@ Launcher menjalankan layanan siaga kecil (notifikasi "Innova Reborn Launcher sia
 AndroidManifest.xml        HOME + LAUNCHER, izin, <queries>, layanan murattal
 build.sh                   aapt2 → javac → d8 → zipalign → apksigner
 res/drawable/ic_*.xml      ikon vektor (dibuat oleh tools/gen_icons.mjs)
-assets/img/car360/         6 gambar Innova Reborn 360° (dibuat oleh tools/car360)
+assets/img/car360/         8 gambar Innova Reborn 360° (dibuat oleh tools/car360)
 assets/quran/              teks Al-Qur'an (dibuat oleh tools/build_quran.mjs)
 assets/fonts/              Noto Naskh Arabic (Google Fonts, SIL OFL 1.1) untuk teks Arab
 assets/doa/                teks & audio doa naik kendaraan (dibuat oleh tools/build_doa.mjs)
@@ -170,9 +170,9 @@ karakter yang dipakai teks Al-Qur'an.
 
 ## Mobil 360°
 
-Panel mobil saat ini memakai **6 gambar WebP transparan** (total ±182 KB) yang dipotong langsung dari lembar tampak
-Toyota Innova Reborn putih berdasarkan gambar referensi pemilik (`assets/img/car360/car_00.webp` s/d `car_05.webp`).
-Sudut awal tampilan adalah `car_04.webp` (tampak depan serong kanan, `DEFAULT_ANGLE = 240f`).
+Panel mobil saat ini memakai **8 gambar WebP transparan** (tiap 45°, total ±261 KB): 6 sudut dipotong langsung dari lembar tampak pemilik + 2 sudut belakang serong kanan/kiri
+Toyota Innova Reborn putih berdasarkan gambar referensi pemilik (`assets/img/car360/car_00.webp` s/d `car_07.webp`).
+Sudut awal tampilan adalah `car_05.webp` (tampak depan serong kanan, `DEFAULT_ANGLE = 225f`).
 
 Jika Anda memiliki file model 3D `.glb` Toyota Innova Reborn dan ingin menggantinya ke 72 frame halus (tiap 5°):
 
