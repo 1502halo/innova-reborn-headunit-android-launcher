@@ -1,25 +1,20 @@
-# Fortuner Launcher
+# Innova Reborn Launcher
 
-Launcher Android untuk headunit mobil (layar landscape): tema gelap premium, panel Toyota Fortuner TRD 2010
-putih, kartu YouTube/Navigasi/Al-Qur'an, widget Al-Qur'an, dock aplikasi headunit, dan panel kontrol.
+Launcher Android untuk headunit mobil (layar landscape, target K2401 Android head unit): tema gelap premium, panel Toyota Innova Reborn
+putih 360°, kartu YouTube/Navigasi/Al-Qur'an, widget Al-Qur'an, dock aplikasi headunit, dan panel kontrol.
 
-Launcher ini **tambahan**. Launcher bawaan (Dofun) tidak diubah atau dihapus. Kedua launcher bisa dipakai
+Launcher ini **tambahan**. Launcher bawaan headunit tidak diubah atau dihapus. Kedua launcher bisa dipakai
 bergantian kapan saja.
 
-Diuji di headunit Unisoc UMS512 (TS10/UIS7862), Android 10, 1280×720. Layout juga dicek di 1024×600 dan
-1920×1080 (240 dpi).
+Diadaptasi dari [hafiz-ridha/headunit-fortuner](https://github.com/hafiz-ridha/headunit-fortuner) (awalnya diuji di UMS512 TS10, Android 10, 1280×720). Layout juga dicek di 1024×600 dan 1920×1080 (240 dpi).
 
 **Cara pasang:** lihat [tutorial singkat dari koneksi ADB](docs/TUTORIAL.md).
 
-## Screenshot
+## Screenshot (basis awal)
 
-Diambil langsung dari headunit (1280×720).
+Diambil dari basis awal (1280×720). Panel mobil kini sudah diganti menjadi **Toyota Innova Reborn putih** 8 sudut 360°.
 
 ![Beranda](docs/screenshots/beranda-1280x720.png)
-
-| Fortuner 360° diputar ke samping | Diputar ke depan |
-|---|---|
-| ![Mobil 360 samping](docs/screenshots/mobil-360-samping.png) | ![Mobil 360 depan](docs/screenshots/mobil-360-depan.png) |
 
 | Halaman Al-Qur'an | Doa naik kendaraan |
 |---|---|
@@ -32,14 +27,14 @@ Diambil langsung dari headunit (1280×720).
 | Status bar | Jam & tanggal, Bluetooth, Wi-Fi, sinyal seluler, cuaca, tombol pengaturan | Jam sistem, status perangkat, [Open-Meteo](https://open-meteo.com) |
 | Lokasi otomatis | Saat tersambung internet, setelan Lokasi Android dinyalakan bila mati (butuh `pm grant … WRITE_SECURE_SETTINGS` lewat ADB). Cuaca memakai GPS, lalu lokasi jaringan, lalu perkiraan dari IP ([geojs.io](https://www.geojs.io)) | LocationManager, get.geojs.io |
 | Sidebar | Beranda, Aplikasi, Pengaturan | – |
-| Panel mobil | Fortuner putih 360° (berputar mengikuti jari, berhenti saat jari dilepas, kembali ke sudut awal setelah 8 detik), kecepatan, status GPS, Trip GPS (tekan lama untuk reset) | 72 gambar render dari model 3D, GPS headunit |
+| Panel mobil | Innova Reborn putih 360° (berputar mengikuti jari, berhenti saat jari dilepas, kembali ke sudut awal depan-samping setelah 8 detik), kecepatan, status GPS, Trip GPS (tekan lama untuk reset) | 8 gambar render studio 3D (tiap 45°), GPS headunit |
 | Panel navigasi | Selama Google Maps/Waze memandu arah, gambar mobil berganti petunjuk belokan. Dengan ADB lokal, peta rute Google Maps yang asli (picture-in-picture) dipasang terkunci tepat di panel dengan tepi gradien sesuai tema (geser diabaikan, ketuk membuka Maps). Tombol di atas peta: minimize (kembali ke petunjuk arah, ada tombol peta untuk menampilkannya lagi) dan close (kembali ke gambar mobil; chip "Navigasi berjalan · Tampilkan" untuk membukanya lagi). Peta disembunyikan otomatis saat Beranda tertutup/kamera mundur dan ditutup setelah navigasi selesai | Notifikasi navigasi, Google Maps PiP |
 | Kartu utama | YouTube (aplikasi YouTube; bila belum terpasang, menawarkan Play Store), Navigasi (Maps/Waze/dll.), Al-Qur'an | Aplikasi terpasang |
 | Widget Al-Qur'an | Ayat Arab (RTL), transliterasi, terjemahan, ayat sebelum/berikut, putar/jeda, buka mushaf, pilihan tampilan | `assets/quran` (equran.id / Kemenag RI) |
 | Halaman Al-Qur'an | 114 surah, 6.236 ayat, murattal per ayat yang lanjut otomatis ke surah berikutnya sampai An-Nas, unduh per surah atau semua | idem, audio dari cdn.equran.id |
-| Murattal offline | Audio diunduh ke `Android/data/id.headunit.fortuner/files/murattal` (±1,5–2 GB untuk semua). Unduh otomatis di Wi-Fi rumah; bisa dijeda/dihapus di Pengaturan | cdn.equran.id |
+| Murattal offline | Audio diunduh ke `Android/data/id.headunit.innovareborn/files/murattal` (±1,5–2 GB untuk semua). Unduh otomatis di Wi-Fi rumah; bisa dijeda/dihapus di Pengaturan | cdn.equran.id |
 | Doa naik kendaraan | Saat headunit menyala (boot, atau layar menyala lagi setelah mati ≥1 menit): overlay doa QS. Az-Zukhruf 13–14 + audio di speaker (volume minimal 80% + penguatan 6 dB), tanpa internet; overlay disembunyikan selama kamera mundur tampil | `assets/doa` |
-| Dock | Musik, Bluetooth, Radio, File Manager, Equalizer, Car Link (di bawah widget Al-Qur'an) | Aplikasi TW headunit |
+| Dock | Musik, Bluetooth, Radio, File Manager, Equalizer, Car Link (di bawah widget Al-Qur'an) | Aplikasi headunit |
 | Panel kontrol | Pengaturan kendaraan (CarSetting), volume | AudioManager |
 
 ## Keterbatasan (jujur)
@@ -76,7 +71,7 @@ Jalankan di Git Bash:
 ./build.sh
 ```
 
-APK: `build/FortunerLauncher-1.0.0.apk`. Build pertama membuat kunci tanda tangan di `keystore/`.
+APK: `build/InnovaRebornLauncher-1.0.0.apk`. Build pertama membuat kunci tanda tangan di `keystore/`.
 **Simpan folder itu**: update berikutnya harus ditandatangani dengan kunci yang sama.
 
 Pasang ke headunit lewat ADB (`DEVICE` default `192.168.18.136:5555`):
@@ -96,15 +91,15 @@ adb -s 192.168.18.136:5555 shell cmd package set-home-activity com.dofun.variety
 
 Layanan bawaan headunit (`com.tw.service`) mematikan paksa semua aplikasi saat kunci kontak OFF, kecuali yang
 tercantum di `/sdcard/.Tcfg/sleepKillPackage.cfg`. Dofun juga membuka launchernya sendiri saat headunit menyala.
-Agar doa naik kendaraan terpicu dan Fortuner Launcher yang tampil setelah menyala, jalankan:
+Agar doa naik kendaraan terpicu dan Innova Reborn Launcher yang tampil setelah menyala, jalankan:
 
 ```bash
-adb -s 192.168.18.136:5555 shell "echo id.headunit.fortuner > /sdcard/.Tcfg/sleepKillPackage.cfg"
-adb -s 192.168.18.136:5555 shell appops set id.headunit.fortuner SYSTEM_ALERT_WINDOW allow
-adb -s 192.168.18.136:5555 shell appops set id.headunit.fortuner GET_USAGE_STATS allow
-adb -s 192.168.18.136:5555 shell pm grant id.headunit.fortuner android.permission.WRITE_SECURE_SETTINGS
-adb -s 192.168.18.136:5555 shell cmd package set-home-activity id.headunit.fortuner/.LauncherActivity
-adb -s 192.168.18.136:5555 shell cmd notification allow_listener id.headunit.fortuner/id.headunit.fortuner.NavNotificationListener
+adb -s 192.168.18.136:5555 shell "echo id.headunit.innovareborn > /sdcard/.Tcfg/sleepKillPackage.cfg"
+adb -s 192.168.18.136:5555 shell appops set id.headunit.innovareborn SYSTEM_ALERT_WINDOW allow
+adb -s 192.168.18.136:5555 shell appops set id.headunit.innovareborn GET_USAGE_STATS allow
+adb -s 192.168.18.136:5555 shell pm grant id.headunit.innovareborn android.permission.WRITE_SECURE_SETTINGS
+adb -s 192.168.18.136:5555 shell cmd package set-home-activity id.headunit.innovareborn/.LauncherActivity
+adb -s 192.168.18.136:5555 shell cmd notification allow_listener id.headunit.innovareborn/id.headunit.innovareborn.NavNotificationListener
 adb -s 192.168.18.136:5555 shell appops set com.google.android.apps.maps PICTURE_IN_PICTURE allow
 ```
 
@@ -119,15 +114,15 @@ adb -s 192.168.18.136:5555 shell appops set com.google.android.apps.maps PICTURE
   untuk peta › Hubungkan**, centang *Always allow*, lalu **Allow**. Tanpa ADB lokal panel tetap menampilkan
   petunjuk teks.
 
-Launcher menjalankan layanan siaga kecil (notifikasi "Fortuner Launcher siaga", prioritas minimum) agar pendengar
+Launcher menjalankan layanan siaga kecil (notifikasi "Innova Reborn Launcher siaga", prioritas minimum) agar pendengar
 "headunit menyala" selalu aktif.
 
 ## Berpindah launcher
 
-- **Membuka Fortuner Launcher tanpa menjadikannya default:** buka ikon *Fortuner Launcher* dari daftar
+- **Membuka Innova Reborn Launcher tanpa menjadikannya default:** buka ikon *Innova Reborn Launcher* dari daftar
   aplikasi Dofun.
-- **Menjadikannya default:** di Fortuner Launcher buka **Pengaturan › Jadikan launcher utama › Pilih**, lalu
-  pilih Fortuner Launcher.
+- **Menjadikannya default:** di Innova Reborn Launcher buka **Pengaturan › Jadikan launcher utama › Pilih**, lalu
+  pilih Innova Reborn Launcher.
 - **Kembali ke Dofun:** **Pengaturan › Buka launcher bawaan**. Untuk mengubah default lagi, pakai
   *Jadikan launcher utama* lalu pilih Dofun.
 
@@ -137,11 +132,11 @@ Launcher menjalankan layanan siaga kecil (notifikasi "Fortuner Launcher siaga", 
 AndroidManifest.xml        HOME + LAUNCHER, izin, <queries>, layanan murattal
 build.sh                   aapt2 → javac → d8 → zipalign → apksigner
 res/drawable/ic_*.xml      ikon vektor (dibuat oleh tools/gen_icons.mjs)
-assets/img/car360/         72 gambar Fortuner 360° (dibuat oleh tools/car360)
+assets/img/car360/         8 gambar Innova Reborn 360° (dibuat oleh tools/car360)
 assets/quran/              teks Al-Qur'an (dibuat oleh tools/build_quran.mjs)
 assets/fonts/              Noto Naskh Arabic (Google Fonts, SIL OFL 1.1) untuk teks Arab
 assets/doa/                teks & audio doa naik kendaraan (dibuat oleh tools/build_doa.mjs)
-src/id/headunit/fortuner/
+src/id/headunit/innovareborn/
   LauncherActivity         susunan halaman, lifecycle, receiver status, izin
   HomeDashboard            halaman Beranda
   TopStatusBar, NavigationSidebar, VehiclePanel, AppShortcutCard,
@@ -150,7 +145,7 @@ src/id/headunit/fortuner/
   AppLauncherRepository    kandidat aplikasi, intent, fallback, pesan "tidak terpasang"
   QuranRepository, QuranPlayer, QuranAudioService data, audio, foreground service + MediaSession
   QuranAudioStore, QuranDownloadService           murattal offline (lokasi file, unduhan latar)
-  FortunerApp, DoaTrigger, BootReceiver, DoaService  pemicu saat headunit menyala, overlay + audio doa
+  InnovaRebornApp, DoaTrigger, BootReceiver, DoaService  pemicu saat headunit menyala, overlay + audio doa
   LocationTracker, WeatherRepository              GPS dan cuaca
   Ui, Icons, Prefs         tema/skala, ikon & ornamen yang digambar, preferensi
 ```
@@ -170,26 +165,19 @@ karakter yang dipakai teks Al-Qur'an.
 
 ## Mobil 360°
 
-Panel mobil memakai 72 gambar WebP (tiap 5°, latar transparan, total ±2 MB) yang dirender dari model 3D:
+Panel mobil saat ini memakai **8 gambar WebP transparan** (tiap 45°, latar transparan, total ±286 KB) hasil render studio 3D
+Toyota Innova Reborn putih berdasarkan gambar referensi pemilik (`assets/img/car360/car_00.webp` s/d `car_07.webp`).
+Sudut awal tampilan adalah `car_05.webp` (depan-samping kanan 3/4, `DEFAULT_ANGLE = 225f`).
 
-> **"2015 Toyota Fortuner"** oleh **BHP3D** ([sketchfab.com/BHP3D](https://sketchfab.com/BHP3D)),
-> [sumber](https://sketchfab.com/3d-models/2015-toyota-fortuner-663a6ab1ca4248acb3d0468cb23ad52b),
-> lisensi [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). Diubah: cat bodi putih pearl dengan
-> clearcoat, velg gunmetal gelap, kaca jendela digelapkan, lalu dirender menjadi 72 gambar.
-
-Kredit yang sama tampil di **Pengaturan › Tentang**, sesuai syarat lisensi CC BY.
-
-Render ulang (misalnya untuk mengganti warna atau model), tanpa Blender:
+Jika Anda memiliki file model 3D `.glb` Toyota Innova Reborn dan ingin menggantinya ke 72 frame halus (tiap 5°):
 
 ```bash
-node tools/car360/server.mjs "E:\Downloads\2015_toyota_fortuner.glb"
+node tools/car360/server.mjs "path/ke/toyota_innova_reborn.glb"
 ```
 
 Lalu buka `http://127.0.0.1:8768/?mode=sheet` di browser untuk pratinjau 8 sudut, dan
 `http://127.0.0.1:8768/?mode=full&n=72&q=0.85&exp=0.85&paint=%23eeede9&wheel=%234b4f55&w=900&h=520&fill=0.9`
-untuk menulis ulang `assets/img/car360/`. Parameter `paint` (warna cat), `wheel` (warna velg), `exp`
-(kecerahan), dan `elev` (tinggi kamera) bisa diubah. Model ini Fortuner facelift 2015 (generasi pertama),
-bukan persis TRD Sportivo 2010.
+untuk menulis ulang `assets/img/car360/`.
 
 ## Debloat headunit
 

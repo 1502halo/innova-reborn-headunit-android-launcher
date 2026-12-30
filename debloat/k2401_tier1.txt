@@ -1,0 +1,33 @@
+# Daftar Tier 1 aman untuk headunit Android K2401 (NWD)
+# Semua hanya dinonaktifkan dengan `pm disable-user --user 0`, TIDAK di-uninstall.
+# Baris komentar (#) dan paket yang tidak terpasang di perangkat akan dilewati otomatis.
+
+# --- Bloatware standar Android ---
+com.android.dreams.basic
+com.android.dreams.phototable
+com.android.printspooler
+com.android.bips
+com.android.printservice.recommendation
+com.android.bookmarkprovider
+com.android.providers.partnerbookmarks
+com.android.emergency
+com.android.traceur
+com.android.calllogbackup
+com.android.wallpaperbackup
+com.android.dynsystem
+com.android.bluetoothmidiservice
+com.android.hotspot2
+com.google.android.gmsintegration
+com.google.android.feedback
+com.google.android.printservice.recommendation
+
+# --- Alat tes pabrik / logging (aman jika ada di firmware) ---
+com.softwinner.dragonbox
+com.softwinner.agingtest
+com.sprd.logmanager
+com.sprd.autoslt
+com.sprd.validationtools
+com.sprd.cameracalibration
+com.spreadtrum.sgps
+com.sprd.omacp
+com.tw.bug.report

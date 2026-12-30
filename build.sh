@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build Fortuner Launcher tanpa Gradle: aapt2 -> javac -> d8 -> zipalign -> apksigner.
+# Build Innova Reborn Launcher tanpa Gradle: aapt2 -> javac -> d8 -> zipalign -> apksigner.
 # Butuh JDK 17 dan Android SDK (build-tools 34.0.0 + platforms/android-34).
 # Jalankan di Git Bash:  ./build.sh            (APK ada di build/)
 #                       ./build.sh install    (sekaligus pasang ke headunit lewat ADB)
@@ -59,13 +59,13 @@ echo "[6/6] Tanda tangan"
 mkdir -p keystore
 if [ ! -f keystore/release.jks ]; then
   head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 24 > keystore/password.txt
-  keytool -genkeypair -keystore keystore/release.jks -alias fortuner -keyalg RSA -keysize 2048 \
+  keytool -genkeypair -keystore keystore/release.jks -alias innovareborn -keyalg RSA -keysize 2048 \
     -validity 10000 -storepass "$(cat keystore/password.txt)" -keypass "$(cat keystore/password.txt)" \
-    -dname "CN=Fortuner Launcher" >/dev/null
+    -dname "CN=Innova Reborn Launcher" >/dev/null
   echo "    Keystore baru dibuat di keystore/ (simpan baik-baik untuk update berikutnya)"
 fi
-APK="$OUT/FortunerLauncher-$VERSION_NAME.apk"
-"$BT/apksigner.bat" sign --ks keystore/release.jks --ks-key-alias fortuner \
+APK="$OUT/InnovaRebornLauncher-$VERSION_NAME.apk"
+"$BT/apksigner.bat" sign --ks keystore/release.jks --ks-key-alias innovareborn \
   --ks-pass file:keystore/password.txt \
   --out "$APK" "$OUT/app.aligned.apk"
 "$BT/apksigner.bat" verify "$APK"

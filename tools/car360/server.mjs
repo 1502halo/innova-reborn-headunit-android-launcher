@@ -1,5 +1,5 @@
 // Render 360° mobil dari model GLB memakai three.js di browser (tanpa Blender).
-// Jalankan: node tools/car360/server.mjs "E:\Downloads\2015_toyota_fortuner.glb"
+// Jalankan: node tools/car360/server.mjs "E:\Downloads\toyota_innova_reborn.glb"
 // lalu buka di browser:
 //   http://127.0.0.1:8768/?mode=sheet                     (lembar kontak 8 sudut -> tools/car360/preview/)
 //   http://127.0.0.1:8768/?mode=full&n=72&q=0.85&exp=0.85&paint=%23eeede9&wheel=%234b4f55&w=900&h=520&fill=0.9

@@ -1,4 +1,4 @@
-# Tutorial Singkat: Pasang Fortuner Launcher lewat ADB
+# Tutorial Singkat: Pasang Innova Reborn Launcher lewat ADB
 
 Untuk headunit Android TS10 (UMS512, Android 10). Semua perintah dijalankan di **Command Prompt/PowerShell**
 di PC Windows. PC dan headunit harus tersambung ke **Wi-Fi yang sama**.
@@ -16,7 +16,7 @@ di PC Windows. PC dan headunit harus tersambung ke **Wi-Fi yang sama**.
    adb version
    ```
 
-3. Siapkan APK `FortunerLauncher-1.0.0.apk` (hasil `./build.sh` ada di folder `build/`).
+3. Siapkan APK `InnovaRebornLauncher-1.0.0.apk` (hasil `./build.sh` ada di folder `build/`).
 
 ## 2. Nyalakan USB debugging di headunit
 
@@ -59,7 +59,7 @@ Agar IP tidak berubah-ubah, atur **IP statis/DHCP reservation** untuk headunit d
 ## 5. Pasang launcher
 
 ```bat
-adb -s 192.168.18.136:5555 install -r FortunerLauncher-1.0.0.apk
+adb -s 192.168.18.136:5555 install -r InnovaRebornLauncher-1.0.0.apk
 ```
 
 Harus muncul `Success`.
@@ -67,13 +67,13 @@ Harus muncul `Success`.
 ## 6. Berikan izin & pengaturan khusus (sekali saja)
 
 ```bat
-adb -s 192.168.18.136:5555 shell "echo id.headunit.fortuner > /sdcard/.Tcfg/sleepKillPackage.cfg"
-adb -s 192.168.18.136:5555 shell appops set id.headunit.fortuner SYSTEM_ALERT_WINDOW allow
-adb -s 192.168.18.136:5555 shell appops set id.headunit.fortuner GET_USAGE_STATS allow
-adb -s 192.168.18.136:5555 shell pm grant id.headunit.fortuner android.permission.WRITE_SECURE_SETTINGS
-adb -s 192.168.18.136:5555 shell pm grant id.headunit.fortuner android.permission.ACCESS_FINE_LOCATION
-adb -s 192.168.18.136:5555 shell cmd package set-home-activity id.headunit.fortuner/.LauncherActivity
-adb -s 192.168.18.136:5555 shell cmd notification allow_listener id.headunit.fortuner/id.headunit.fortuner.NavNotificationListener
+adb -s 192.168.18.136:5555 shell "echo id.headunit.innovareborn > /sdcard/.Tcfg/sleepKillPackage.cfg"
+adb -s 192.168.18.136:5555 shell appops set id.headunit.innovareborn SYSTEM_ALERT_WINDOW allow
+adb -s 192.168.18.136:5555 shell appops set id.headunit.innovareborn GET_USAGE_STATS allow
+adb -s 192.168.18.136:5555 shell pm grant id.headunit.innovareborn android.permission.WRITE_SECURE_SETTINGS
+adb -s 192.168.18.136:5555 shell pm grant id.headunit.innovareborn android.permission.ACCESS_FINE_LOCATION
+adb -s 192.168.18.136:5555 shell cmd package set-home-activity id.headunit.innovareborn/.LauncherActivity
+adb -s 192.168.18.136:5555 shell cmd notification allow_listener id.headunit.innovareborn/id.headunit.innovareborn.NavNotificationListener
 adb -s 192.168.18.136:5555 shell appops set com.google.android.apps.maps PICTURE_IN_PICTURE allow
 ```
 
@@ -84,16 +84,16 @@ adb -s 192.168.18.136:5555 shell appops set com.google.android.apps.maps PICTURE
 | `GET_USAGE_STATS` | Launcher kembali ke depan bila Dofun muncul sendiri setelah menyala |
 | `WRITE_SECURE_SETTINGS` | Lokasi menyala otomatis saat tersambung internet |
 | `ACCESS_FINE_LOCATION` | Kecepatan, trip GPS, dan cuaca |
-| `set-home-activity` | Fortuner Launcher jadi launcher utama |
+| `set-home-activity` | Innova Reborn Launcher jadi launcher utama |
 | `allow_listener` | Panel navigasi Google Maps/Waze menggantikan gambar mobil saat navigasi |
 | `PICTURE_IN_PICTURE` | Peta Google Maps bisa dipasang di panel mobil (sekali saja: **Pengaturan › Navigasi › ADB lokal untuk peta › Hubungkan**, centang *Always allow*, **Allow**) |
 
 ## 7. Cek hasilnya
 
-1. Tekan **Home**: yang tampil harus Fortuner Launcher.
+1. Tekan **Home**: yang tampil harus Innova Reborn Launcher.
 2. **Pengaturan › Doa perjalanan › Coba doa sekarang**: overlay dan bacaan doa harus muncul.
 3. **Al-Qur'an › Unduh semua** (±1,5–2 GB, sebaiknya lewat Wi-Fi rumah) agar murattal bisa diputar tanpa internet.
-4. Matikan mobil minimal 30 detik lalu nyalakan: Fortuner Launcher tampil dan doa diputar. Riwayatnya ada di
+4. Matikan mobil minimal 30 detik lalu nyalakan: Innova Reborn Launcher tampil dan doa diputar. Riwayatnya ada di
    **Pengaturan › Doa perjalanan › Riwayat pemicu doa**.
 
 ### Kamera mundur bergaris/terpotong-potong

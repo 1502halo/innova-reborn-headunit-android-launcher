@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="id.headunit.fortuner">
+    package="id.headunit.innovareborn">
 
     <!-- Cuaca (Open-Meteo) dan audio murattal (cdn.equran.id) -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -51,8 +51,8 @@
     </queries>
 
     <application
-        android:name=".FortunerApp"
-        android:label="Fortuner Launcher"
+        android:name=".InnovaRebornApp"
+        android:label="Innova Reborn Launcher"
         android:icon="@drawable/ic_launcher"
         android:theme="@style/LauncherTheme"
         android:allowBackup="false"
@@ -106,7 +106,7 @@
         <service
             android:name=".NavNotificationListener"
             android:exported="true"
-            android:label="Fortuner Launcher - panel navigasi"
+            android:label="Innova Reborn Launcher - panel navigasi"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
