@@ -48,6 +48,16 @@
         </intent>
         <package android:name="com.tw.eq" />
         <package android:name="com.dofun.carsetting" />
+        <package android:name="com.nwd.android.music.ui" />
+        <package android:name="com.nwd.bt.music" />
+        <package android:name="com.nwd.android.phone" />
+        <package android:name="com.nwd.radio" />
+        <package android:name="com.nwd.filemanager" />
+        <package android:name="com.nwd.audioset" />
+        <package android:name="com.nwd.mycar" />
+        <package android:name="com.nwd.can.setting" />
+        <package android:name="com.android.car.setting" />
+        <package android:name="com.nwd.backcar" />
     </queries>
 
     <application

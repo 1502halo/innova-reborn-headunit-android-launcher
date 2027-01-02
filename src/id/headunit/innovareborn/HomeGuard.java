@@ -19,6 +19,7 @@ import android.util.Log;
  */
 final class HomeGuard {
     private static final String DOFUN = "com.dofun.variety";
+    private static final String NWD_LAUNCHER = "com.android.launcher";
     private static final long[] CHECKS_MS = {1500, 4000, 8000, 15000};
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
@@ -26,16 +27,20 @@ final class HomeGuard {
 
     static void afterWake(Context c) {
         Context app = c.getApplicationContext();
-        if (!new AppLauncherRepository(app).isDefaultHome() || !hasUsageAccess(app)) return;
+        if (!hasUsageAccess(app)) return;
         for (long d : CHECKS_MS) MAIN.postDelayed(() -> check(app), d);
     }
 
     private static void check(Context c) {
         String[] top = foreground(c);
-        if (top == null || !DOFUN.equals(top[0]) || !top[1].endsWith("Launcher")) return;
+        if (top == null || !top[1].endsWith("Launcher")) return;
+        boolean isDofun = DOFUN.equals(top[0]);
+        boolean isNwd = NWD_LAUNCHER.equals(top[0]);
+        // Untuk Dofun tetap wajib default Home; untuk NWD tetap dijalankan karena firmware mereset default Home saat reboot.
+        if (!isNwd && (!isDofun || !new AppLauncherRepository(c).isDefaultHome())) return;
         // Jangan pernah menyela kamera mundur/samping, termasuk yang baru saja dibuka atau ditutup.
         if (CarCamera.activeOrRecent(c, 20_000)) return;
-        Log.i(AppLauncherRepository.TAG, "Launcher Dofun muncul sendiri setelah menyala; kembali ke Innova Reborn Launcher");
+        Log.i(AppLauncherRepository.TAG, "Launcher bawaan (" + top[0] + ") muncul setelah menyala; kembali ke Innova Reborn Launcher");
         try {
             c.startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
                     .setClass(c, LauncherActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));

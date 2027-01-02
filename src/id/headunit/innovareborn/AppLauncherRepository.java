@@ -33,14 +33,15 @@ final class AppLauncherRepository {
                 "com.vanced.android.youtube", "com.liskovsoft.smarttubetv.beta", "com.teamsmart.videomanager.tv"),
         NAVIGATION("Navigasi", "com.google.android.apps.maps", "com.waze", "com.here.app.maps",
                 "net.osmand", "net.osmand.plus", "com.sygic.aura", "ru.yandex.yandexnavi"),
-        MUSIC("Musik", "com.tw.music"),
-        BLUETOOTH("Bluetooth", "com.tw.bt"),
-        RADIO("Radio", "com.tw.radio"),
-        FILES("File Manager", "com.tw.twfileexplore", "com.android.documentsui"),
-        EQUALIZER("Equalizer", "com.tw.eq/.EQActivity", "com.tw.eq"),
+        MUSIC("Musik", "com.tw.music", "com.nwd.android.music.ui"),
+        BLUETOOTH("Bluetooth", "com.tw.bt", "com.nwd.bt.music", "com.nwd.android.phone"),
+        RADIO("Radio", "com.tw.radio", "com.nwd.radio"),
+        FILES("File Manager", "com.tw.twfileexplore", "com.nwd.filemanager", "com.android.documentsui"),
+        EQUALIZER("Equalizer", "com.tw.eq/.EQActivity", "com.tw.eq", "com.nwd.audioset"),
         CAR_LINK("Car Link", "com.zjinnova.zlink", "net.easyconn", "com.suding.speedplay",
                 "com.carbit.mapp", "com.ucar.ucarlink", "cn.manstep.phonemirror", "com.autokit.autokit"),
-        VEHICLE("Pengaturan Kendaraan", "com.dofun.carsetting/.ui.MainActivity", "com.dofun.carsetting");
+        VEHICLE("Pengaturan Kendaraan", "com.dofun.carsetting/.ui.MainActivity", "com.dofun.carsetting",
+                "com.nwd.mycar", "com.nwd.can.setting", "com.android.car.setting");
 
         final String label;
         final String[] candidates;

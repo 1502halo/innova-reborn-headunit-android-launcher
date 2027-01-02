@@ -5,13 +5,16 @@ import android.app.usage.UsageStatsManager;
 import android.content.Context;
 
 /**
- * Mendeteksi kamera mundur / kamera samping headunit (activity com.tw.reverse dan com.tw.rightview) dari
+ * Mendeteksi kamera mundur / kamera samping headunit (activity com.tw.reverse, com.tw.rightview,
+ * com.baony.tw360, dan com.nwd.backcar) dari
  * riwayat aplikasi di depan. Dipakai agar launcher TIDAK PERNAH menutupi atau menyela kamera:
  * overlay doa disembunyikan dan launcher tidak dibawa ke depan selama kamera aktif.
  * Butuh izin akses penggunaan (appops GET_USAGE_STATS); tanpa izin dianggap tidak bisa dipastikan.
  */
 final class CarCamera {
-    private static final String[] CAMERA_PACKAGES = {"com.tw.reverse", "com.tw.rightview", "com.baony.tw360"};
+    private static final String[] CAMERA_PACKAGES = {
+            "com.tw.reverse", "com.tw.rightview", "com.baony.tw360", "com.nwd.backcar"
+    };
 
     private CarCamera() { }
 
