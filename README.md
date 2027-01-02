@@ -6,13 +6,11 @@ putih 360°, kartu YouTube/Navigasi/Al-Qur'an, widget Al-Qur'an, dock aplikasi h
 Launcher ini **tambahan**. Launcher bawaan headunit tidak diubah atau dihapus. Kedua launcher bisa dipakai
 bergantian kapan saja.
 
-Diadaptasi dari [hafiz-ridha/headunit-fortuner](https://github.com/hafiz-ridha/headunit-fortuner) (awalnya diuji di UMS512 TS10, Android 10, 1280×720). Layout juga dicek di 1024×600 dan 1920×1080 (240 dpi).
-
 **Cara pasang:** lihat [tutorial singkat dari koneksi ADB](docs/TUTORIAL.md).
 
 ## Screenshot
 
-Tampilan Beranda (1280×720) dengan visual **Toyota Innova Reborn putih** 8 sudut 360° yang sudah diganti dari basis awal.
+Tampilan Beranda (1280×720) dengan visual **Toyota Innova Reborn putih** 36 frame 360° hasil render model 3D `.glb`.
 
 ![Beranda](docs/screenshots/beranda-1280x720.png)
 
@@ -31,7 +29,7 @@ Tampilan Beranda (1280×720) dengan visual **Toyota Innova Reborn putih** 8 sudu
 | Status bar | Jam & tanggal, Bluetooth, Wi-Fi, sinyal seluler, cuaca, tombol pengaturan | Jam sistem, status perangkat, [Open-Meteo](https://open-meteo.com) |
 | Lokasi otomatis | Saat tersambung internet, setelan Lokasi Android dinyalakan bila mati (butuh `pm grant … WRITE_SECURE_SETTINGS` lewat ADB). Cuaca memakai GPS, lalu lokasi jaringan, lalu perkiraan dari IP ([geojs.io](https://www.geojs.io)) | LocationManager, get.geojs.io |
 | Sidebar | Beranda, Aplikasi, Pengaturan | – |
-| Panel mobil | Innova Reborn putih 360° (berputar mengikuti jari, berhenti saat jari dilepas, kembali ke sudut awal depan-samping setelah 8 detik), kecepatan, status GPS, Trip GPS (tekan lama untuk reset) | 8 sudut (tiap 45°), GPS headunit |
+| Panel mobil | Innova Reborn putih 360° (berputar mengikuti jari, berhenti saat jari dilepas, kembali ke sudut awal depan-samping setelah 8 detik), kecepatan, status GPS, Trip GPS (tekan lama untuk reset) | 36 frame (tiap 10°), GPS headunit |
 | Panel navigasi | Selama Google Maps/Waze memandu arah, gambar mobil berganti petunjuk belokan. Dengan ADB lokal, peta rute Google Maps yang asli (picture-in-picture) dipasang terkunci tepat di panel dengan tepi gradien sesuai tema (geser diabaikan, ketuk membuka Maps). Tombol di atas peta: minimize (kembali ke petunjuk arah, ada tombol peta untuk menampilkannya lagi) dan close (kembali ke gambar mobil; chip "Navigasi berjalan · Tampilkan" untuk membukanya lagi). Peta disembunyikan otomatis saat Beranda tertutup/kamera mundur dan ditutup setelah navigasi selesai | Notifikasi navigasi, Google Maps PiP |
 | Kartu utama | YouTube (aplikasi YouTube; bila belum terpasang, menawarkan Play Store), Navigasi (Maps/Waze/dll.), Al-Qur'an | Aplikasi terpasang |
 | Widget Al-Qur'an | Ayat Arab (RTL), transliterasi, terjemahan, ayat sebelum/berikut, putar/jeda, buka mushaf, pilihan tampilan | `assets/quran` (equran.id / Kemenag RI) |
@@ -77,7 +75,7 @@ Jalankan di Git Bash:
 ./build.sh
 ```
 
-APK: `build/InnovaRebornLauncher-1.0.0.apk` (±2,2 MB). Build pertama membuat kunci tanda tangan di `keystore/`.
+APK: `build/InnovaRebornLauncher-1.0.0.apk` (±2,6 MB). Build pertama membuat kunci tanda tangan di `keystore/`.
 **Simpan folder itu**: update berikutnya harus ditandatangani dengan kunci yang sama.
 
 Pasang ke headunit lewat ADB (ubah `DEVICE` ke IP headunit K2401 Anda):
@@ -154,7 +152,7 @@ Launcher menjalankan layanan siaga kecil (notifikasi "Innova Reborn Launcher sia
 AndroidManifest.xml        HOME + LAUNCHER, izin, <queries>, layanan murattal
 build.sh                   aapt2 → javac → d8 → zipalign → apksigner
 res/drawable/ic_*.xml      ikon vektor (dibuat oleh tools/gen_icons.mjs)
-assets/img/car360/         8 gambar Innova Reborn 360° (dibuat oleh tools/car360)
+assets/img/car360/         36 frame WebP Innova Reborn 360° (dibuat oleh tools/car360)
 assets/quran/              teks Al-Qur'an (dibuat oleh tools/build_quran.mjs)
 assets/fonts/              Noto Naskh Arabic (Google Fonts, SIL OFL 1.1) untuk teks Arab
 assets/doa/                teks & audio doa naik kendaraan (dibuat oleh tools/build_doa.mjs)
@@ -187,18 +185,18 @@ karakter yang dipakai teks Al-Qur'an.
 
 ## Mobil 360°
 
-Panel mobil saat ini memakai **8 gambar WebP transparan** (tiap 45°, total ±261 KB): 6 sudut dipotong langsung dari lembar tampak pemilik + 2 sudut belakang serong kanan/kiri
-Toyota Innova Reborn putih berdasarkan gambar referensi pemilik (`assets/img/car360/car_00.webp` s/d `car_07.webp`).
-Sudut awal tampilan adalah `car_05.webp` (tampak depan serong kanan, `DEFAULT_ANGLE = 225f`).
+Panel mobil saat ini memakai **36 frame WebP transparan** (tiap 10°, ukuran `680×334`, total ±630 KB):
+hasil render model 3D `.glb` Toyota Innova Reborn putih (`assets/img/car360/car_00.webp` s/d `car_35.webp`)
+dengan `yaw0=90°` agar sudut awal tampilan pas di tampak depan serong kanan (`DEFAULT_ANGLE = 225f`).
 
-Jika Anda memiliki file model 3D `.glb` Toyota Innova Reborn dan ingin menggantinya ke 72 frame halus (tiap 5°):
+Untuk merender ulang dari file model 3D `.glb`:
 
 ```bash
 node tools/car360/server.mjs "path/ke/toyota_innova_reborn.glb"
 ```
 
 Lalu buka `http://127.0.0.1:8768/?mode=sheet` di browser untuk pratinjau 8 sudut, dan
-`http://127.0.0.1:8768/?mode=full&n=72&q=0.85&exp=0.85&paint=%23eeede9&wheel=%234b4f55&w=900&h=520&fill=0.9`
+`http://127.0.0.1:8768/?mode=full&n=36&yaw0=90&q=0.84&exp=0.95&w=760&h=440&fill=0.88&elev=10&pad=6`
 untuk menulis ulang `assets/img/car360/`.
 
 ## Debloat headunit K2401
