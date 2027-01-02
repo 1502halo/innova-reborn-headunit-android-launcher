@@ -38,8 +38,8 @@ Tampilan Beranda (1280×720) dengan visual **Toyota Innova Reborn putih** 8 sudu
 | Halaman Al-Qur'an | 114 surah, 6.236 ayat, murattal per ayat yang lanjut otomatis ke surah berikutnya sampai An-Nas, unduh per surah atau semua | idem, audio dari cdn.equran.id |
 | Murattal offline | Audio diunduh ke `Android/data/id.headunit.innovareborn/files/murattal` (±1,5–2 GB untuk semua). Unduh otomatis di Wi-Fi rumah; bisa dijeda/dihapus di Pengaturan | cdn.equran.id |
 | Doa naik kendaraan | Saat headunit menyala (boot, atau layar menyala lagi setelah mati ≥1 menit): overlay doa QS. Az-Zukhruf 13–14 + audio di speaker (volume minimal 80% + penguatan 6 dB), tanpa internet; overlay disembunyikan selama kamera mundur tampil | `assets/doa` |
-| Dock | Musik, Bluetooth, Radio, File Manager, Equalizer, Car Link (di bawah widget Al-Qur'an) | Aplikasi headunit |
-| Panel kontrol | Pengaturan kendaraan (CarSetting), volume | AudioManager |
+| Dock | Musik, Bluetooth, Radio, File Manager, Equalizer, Car Link (di bawah widget Al-Qur'an) | Aplikasi headunit TW & NWD/K2401 |
+| Panel kontrol | Pengaturan kendaraan (CarSetting / `com.nwd.mycar` / `com.nwd.can.setting` / `com.android.car.setting`), volume | AudioManager |
 
 ## Keterbatasan (jujur)
 
@@ -58,8 +58,8 @@ Tampilan Beranda (1280×720) dengan visual **Toyota Innova Reborn putih** 8 sudu
   pemicu tampil di **Pengaturan › Doa perjalanan** untuk memeriksa apakah doa terpicu.
 - **Overlay doa** butuh izin "tampil di atas aplikasi lain" (sudah diberikan lewat ADB; bisa juga lewat
   Pengaturan). Tanpa izin itu doa hanya diputar dan teksnya tampil di notifikasi.
-- **Car Link**: di headunit ini belum ada aplikasinya (Zlink/EasyConnection/Carbit/AutoKit), jadi
-  pintasannya redup dan menjelaskan hal itu. **Equalizer** dan **DSP** membuka aplikasi `com.tw.eq` yang sama.
+- **Car Link**: jika belum ada aplikasinya (Zlink/EasyConnection/Carbit/AutoKit) atau sudah dinonaktifkan lewat
+  debloat, pintasannya redup dan menjelaskan hal itu. **Equalizer** dan **DSP** membuka `com.tw.eq` atau fallback NWD `com.nwd.audioset`.
 - **Tombol setir** baru mengendalikan murattal saat murattal diputar. Saat dijeda atau dihentikan,
   kendali kembali ke musik/radio bawaan.
 
@@ -110,8 +110,10 @@ adb -s <IP_HEADUNIT>:5555 shell "echo id.headunit.innovareborn > /sdcard/.Tcfg/s
 
 - `sleepKillPackage.cfg`: launcher tidak dimatikan saat OFF (satu nama paket per baris).
 - `SYSTEM_ALERT_WINDOW`: overlay doa tampil di atas aplikasi lain, dan launcher boleh kembali ke depan.
-- `GET_USAGE_STATS`: mengenali launcher Dofun yang muncul sendiri setelah menyala. Hanya launcher Dofun yang
-  diganti; kamera mundur, musik, Maps, dll. tidak pernah ditimpa.
+- `GET_USAGE_STATS`: mengenali launcher bawaan yang muncul sendiri setelah menyala — **Dofun** (`com.dofun.variety`,
+  bila Innova Reborn Launcher menjadi default Home) dan **NWD** (`com.android.launcher`, tetap aktif walau firmware
+  mereset default Home saat reboot). Juga mendeteksi kamera mundur/samping (`com.tw.reverse`, `com.tw.rightview`,
+  `com.baony.tw360`, dan **`com.nwd.backcar`**) agar tidak pernah ditimpa atau disela oleh launcher/doa.
 - `WRITE_SECURE_SETTINGS`: menyalakan Lokasi otomatis saat tersambung internet.
 - `allow_listener`: membaca panduan arah Google Maps/Waze untuk panel navigasi di Beranda.
 - `PICTURE_IN_PICTURE`: Google Maps boleh tampil sebagai jendela kecil; launcher memindahkannya ke panel mobil.
@@ -122,14 +124,29 @@ adb -s <IP_HEADUNIT>:5555 shell "echo id.headunit.innovareborn > /sdcard/.Tcfg/s
 Launcher menjalankan layanan siaga kecil (notifikasi "Innova Reborn Launcher siaga", prioritas minimum) agar pendengar
 "headunit menyala" selalu aktif.
 
+### Dukungan Paket NWD / K2401
+
+`AppLauncherRepository` dan `<queries>` di `AndroidManifest.xml` sudah menyertakan fallback otomatis untuk paket bawaan **K2401 (platform NWD)** jika paket TW tidak ditemukan:
+
+| Pintasan / Fungsi | Fallback NWD / K2401 |
+|---|---|
+| Musik | `com.nwd.android.music.ui` |
+| Bluetooth | `com.nwd.bt.music`, `com.nwd.android.phone` |
+| Radio | `com.nwd.radio` |
+| File Manager | `com.nwd.filemanager` |
+| Equalizer / DSP | `com.nwd.audioset` |
+| Pengaturan Kendaraan | `com.nwd.mycar`, `com.nwd.can.setting`, `com.android.car.setting` |
+| Kamera Mundur (`CarCamera`) | `com.nwd.backcar` |
+| Launcher Bawaan (`HomeGuard`) | `com.android.launcher` |
+
 ## Berpindah launcher
 
 - **Membuka Innova Reborn Launcher tanpa menjadikannya default:** buka ikon *Innova Reborn Launcher* dari daftar
-  aplikasi Dofun.
+  aplikasi launcher bawaan (Dofun / NWD).
 - **Menjadikannya default:** di Innova Reborn Launcher buka **Pengaturan › Jadikan launcher utama › Pilih**, lalu
   pilih Innova Reborn Launcher.
-- **Kembali ke Dofun:** **Pengaturan › Buka launcher bawaan**. Untuk mengubah default lagi, pakai
-  *Jadikan launcher utama* lalu pilih Dofun.
+- **Kembali ke launcher bawaan:** **Pengaturan › Buka launcher bawaan**. Untuk mengubah default lagi, pakai
+  *Jadikan launcher utama* lalu pilih launcher bawaan.
 
 ## Struktur
 
